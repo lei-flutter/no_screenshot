@@ -1,1 +1,1 @@
-export { default as NoScreenshotPlugin } from './src/main/ets/components/plugin/NoScreenshotPlugin';
+export { default } from './src/main/ets/components/plugin/NoScreenshotPlugin';

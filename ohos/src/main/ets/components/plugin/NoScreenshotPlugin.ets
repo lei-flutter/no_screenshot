@@ -33,6 +33,7 @@ import {
 import window from '@ohos.window';
 import preferences from '@ohos.data.preferences';
 import { common } from '@kit.AbilityKit';
+import { AppStorageV2, UIContext } from '@kit.ArkUI';
 
 const METHOD_CHANNEL_NAME = 'com.flutterplaza.no_screenshot_methods';
 const EVENT_CHANNEL_NAME = 'com.flutterplaza.no_screenshot_streams';
@@ -238,11 +239,10 @@ export default class NoScreenshotPlugin
   // ── Privacy mode (FLAG_SECURE equivalent) ──────────────────────────
 
   private async setPrivacyMode(enabled: boolean): Promise<boolean> {
-    if (!this.context) {
-      return false;
-    }
+    const abiContext = AppStorageV2.connect(UIContext, 'uiContext', () => new UIContext())
+    ?.getHostContext() as common.UIAbilityContext;
     try {
-      const win = await window.getLastWindow(this.context);
+      const win = await window.getLastWindow(abiContext);
       await win.setWindowPrivacyMode(enabled);
       this.isProtectionOn = enabled;
       await this.savePreference(PREF_PROTECTION, enabled);
@@ -359,7 +359,7 @@ export default class NoScreenshotPlugin
   // ── Argument helpers ───────────────────────────────────────────────
 
   private readDouble(
-    args: Record<string, ESObject> | null,
+    args: Record<string, Object> | null,
     key: string,
     fallback: number,
   ): number {
@@ -369,7 +369,7 @@ export default class NoScreenshotPlugin
   }
 
   private readInt(
-    args: Record<string, ESObject> | null,
+    args: Record<string, Object> | null,
     key: string,
     fallback: number,
   ): number {
