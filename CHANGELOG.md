@@ -1,3 +1,7 @@
+## 0.9.3
+- feat(harmonyos): added HarmonyOS / OpenHarmony platform support — screenshot and screen-recording prevention via `window.setWindowPrivacyMode(true)` (the FLAG_SECURE equivalent on HarmonyOS). Persists protection state, blur radius and overlay color across sessions through `@ohos.data.preferences`. The OS supplies the visible mask in the app-switcher preview, screenshots and screen recordings, so the per-mode visual (image / blur / color) is recorded for cross-platform parity. Detection of screenshot / recording events is accepted as a no-op because HarmonyOS does not expose a public API for it.
+- docs: updated README and feature matrix to include HarmonyOS.
+
 ## 0.9.2
 - fix(ios): add `@objc(NoScreenshotPlugin)` annotation for Swift Package Manager builds — fixes "Unknown receiver 'NoScreenshotPlugin'" compilation error in `GeneratedPluginRegistrant.m` ([#96](https://github.com/FlutterPlaza/no_screenshot/issues/96)) by @fonkamloic.
 - fix(ios): replace `UIVisualEffectView` blur overlay with `CIGaussianBlur` — the previous implementation darkened the screen instead of blurring it; now captures a window snapshot and applies a true Gaussian blur with configurable radius by @fonkamloic.

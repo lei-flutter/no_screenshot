@@ -8,28 +8,30 @@
 <a href="https://flutter.dev/docs/development/data-and-backend/state-mgmt/options#bloc--rx"><img src="https://img.shields.io/badge/flutter-website-deepskyblue.svg" alt="Flutter Website"></a>
 </p>
 
-A Flutter plugin to **disable screenshots**, **block screen recording**, **detect screenshot events**, **detect screen recording**, and **show a custom image, blur, or solid color overlay** in the app switcher on Android, iOS, macOS, Linux, Windows, and Web.
+A Flutter plugin to **disable screenshots**, **block screen recording**, **detect screenshot events**, **detect screen recording**, and **show a custom image, blur, or solid color overlay** in the app switcher on Android, iOS, HarmonyOS, macOS, Linux, Windows, and Web.
 
 ## Features
 
-| Feature | Android | iOS | macOS | Linux | Windows | Web |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Disable screenshot & screen recording | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
-| Enable screenshot & screen recording | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
-| Toggle screenshot protection | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
-| Listen for screenshot events (stream) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
-| Detect screen recording start/stop | ✅\* | ✅ | ⚠️ | ⚠️ | ⚠️ | ❌ |
-| Screenshot file path | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Screenshot metadata (timestamp, source app) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Image overlay in app switcher / recents | ✅ | ✅ | ✅ | ⚠️ | ❌ | ⚠️ |
-| Blur overlay in app switcher / recents | ✅ | ✅ | ✅ | ⚠️ | ❌ | ⚠️ |
-| Color overlay in app switcher / recents | ✅ | ✅ | ✅ | ⚠️ | ❌ | ⚠️ |
-| Granular callbacks | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Declarative SecureWidget | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Per-route protection policies | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| LTR & RTL language support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Feature | Android | iOS | HarmonyOS | macOS | Linux | Windows | Web |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Disable screenshot & screen recording | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
+| Enable screenshot & screen recording | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
+| Toggle screenshot protection | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
+| Listen for screenshot events (stream) | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ⚠️ |
+| Detect screen recording start/stop | ✅ | ✅ | ❌ | ⚠️ | ⚠️ | ⚠️ | ❌ |
+| Screenshot file path | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Screenshot metadata (timestamp, source app) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Image overlay in app switcher / recents | ✅ | ✅ | ⚠️ | ✅ | ⚠️ | ❌ | ⚠️ |
+| Blur overlay in app switcher / recents | ✅ | ✅ | ⚠️ | ✅ | ⚠️ | ❌ | ⚠️ |
+| Color overlay in app switcher / recents | ✅ | ✅ | ⚠️ | ✅ | ⚠️ | ❌ | ⚠️ |
+| Granular callbacks | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Declarative SecureWidget | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Per-route protection policies | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| LTR & RTL language support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 > **\* Android recording detection:** Requires API 34+ (Android 14). Uses `Activity.ScreenCaptureCallback` which fires on recording start only — there is no "stop" callback. Graceful no-op on older devices.
+
+> **⚠️ HarmonyOS limitations:** Screenshot and screen-recording prevention is implemented via `window.setWindowPrivacyMode(true)` — the system-wide equivalent of Android's `FLAG_SECURE`. The OS displays a system-controlled mask in the app-switcher preview, screenshots, screen recordings and screen sharing, so the per-mode visual (image / blur / color) is recorded for parity but the rendered mask is supplied by the OS. HarmonyOS does **not** expose a public API to detect when a third-party app captures the screen, so screenshot and screen-recording **detection** are accepted as no-ops and the stream only emits when protection state changes. Requires the `ohos.permission.PRIVACY_WINDOW` permission, which is declared by the plugin's `module.json5`.
 
 > **⚠️ Linux limitations:** Linux compositors (Wayland / X11) do **not** provide any application-level API to block screenshots or screen recording (there is no `FLAG_SECURE` equivalent). Screenshot prevention, overlay modes (image, blur, color), and toggle features are **state-tracked only** — the state is persisted and reported via the stream, but the compositor cannot be instructed to hide window content. **Screenshots and screen recordings will still succeed.** Screenshot **detection** works reliably via `GFileMonitor` (inotify). Screen recording detection is best-effort via `/proc` process scanning.
 

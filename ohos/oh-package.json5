@@ -1,0 +1,11 @@
+{
+  "name": "no_screenshot",
+  "version": "1.2.0",
+  "description": "Flutter plugin to prevent screenshots, detect screen recording, and show overlays on HarmonyOS.",
+  "main": "index.ets",
+  "author": "FlutterPlaza",
+  "license": "MIT",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  }
+}

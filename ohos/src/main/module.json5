@@ -1,0 +1,21 @@
+{
+  "module": {
+    "name": "no_screenshot",
+    "type": "har",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.PRIVACY_WINDOW",
+        "reason": "$string:privacy_window_reason",
+        "usedScene": {
+          "abilities": [],
+          "when": "always"
+        }
+      }
+    ]
+  }
+}

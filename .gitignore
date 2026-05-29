@@ -36,6 +36,16 @@ build/
 .build/
 .swiftpm/
 
+# HarmonyOS / OpenHarmony build artefacts
+ohos/.hvigor/
+ohos/.cxx/
+ohos/build/
+ohos/oh_modules/
+ohos/local.properties
+ohos/har/
+**/*.preview.js
+**/oh_modules/
+
 # FVM Version Cache
 .fvm/
 
